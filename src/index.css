@@ -1,0 +1,90 @@
+/* Global design tokens inspired by Google Developer Groups colors */
+:root {
+  /* Neutrals */
+  --bg-color: #f8f9fa;
+  --surface-color: #ffffff;
+  --surface-muted: #f1f3f4;
+  --border-color: #dadce0;
+  --border-hover: #bdc1c6;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+
+  /* GDG accent palette (with high-contrast tinted badge pairs) */
+  --gdg-blue: #4285f4;
+  --gdg-blue-soft: #e8f0fe;
+  --gdg-blue-text: #1967d2;
+
+  --gdg-green: #34a853;
+  --gdg-green-soft: #e6f4ea;
+  --gdg-green-text: #137333;
+
+  --gdg-yellow: #fbbc04;
+  --gdg-yellow-soft: #fef7e0;
+  --gdg-yellow-text: #8a5a00;
+
+  --gdg-red: #ea4335;
+  --gdg-red-soft: #fce8e6;
+  --gdg-red-text: #c5221f;
+
+  /* Shared layout, shape, and elevation tokens */
+  --container-max: 1120px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px rgba(60, 64, 67, 0.06);
+  --shadow-md: 0 6px 18px rgba(60, 64, 67, 0.1), 0 2px 6px rgba(60, 64, 67, 0.06);
+  --transition: 180ms ease;
+}
+
+/* Consistent box sizing and reset across browsers */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clear keyboard focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--gdg-blue);
+  outline-offset: 2px;
+}
+
+/* Visually hidden text kept accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
