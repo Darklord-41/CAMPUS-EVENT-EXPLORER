@@ -1,21 +1,24 @@
 import EventCard from './EventCard.jsx'
 
-// Receives the filtered events list and bookmark state via props.
-// Shows a helpful empty state with a reset button when nothing matches.
-function EventGrid({ events, bookmarkedIds, onToggleBookmark, onResetFilters }) {
+// Receives the filtered events list, current user, and action handlers via props.
+function EventGrid({
+  events,
+  user,
+  bookmarkedIds,
+  onToggleBookmark,
+  onEditEvent,
+  onDeleteEvent,
+  onResetFilters,
+  emptyTitle = 'No matching events found',
+  emptyText = 'Try a different keyword or clear the active category filter.',
+}) {
   if (events.length === 0) {
     return (
       <section className="event-grid-section" aria-label="Upcoming campus events">
         <div className="empty-state">
-          <p className="empty-state-title">No matching events found</p>
-          <p className="empty-state-text">
-            Try a different keyword or clear the active category filter.
-          </p>
-          <button
-            type="button"
-            className="reset-btn"
-            onClick={onResetFilters}
-          >
+          <p className="empty-state-title">{emptyTitle}</p>
+          <p className="empty-state-text">{emptyText}</p>
+          <button type="button" className="reset-btn" onClick={onResetFilters}>
             Reset filters
           </button>
         </div>
@@ -29,15 +32,12 @@ function EventGrid({ events, bookmarkedIds, onToggleBookmark, onResetFilters }) 
         {events.map((event) => (
           <EventCard
             key={event.id}
-            id={event.id}
-            title={event.title}
-            category={event.category}
-            date={event.date}
-            time={event.time}
-            venue={event.venue}
-            description={event.description}
+            event={event}
+            user={user}
             isBookmarked={bookmarkedIds.includes(event.id)}
             onToggleBookmark={onToggleBookmark}
+            onEditEvent={onEditEvent}
+            onDeleteEvent={onDeleteEvent}
           />
         ))}
       </div>

@@ -1,21 +1,26 @@
-// JSX: Lets us write HTML-like markup directly inside JavaScript.
-//      Curly braces `{ }` embed dynamic JS values inside that markup.
-// Props: Inputs passed from a parent component (EventGrid) into a child (EventCard).
-//        Destructuring them in the parameter list keeps the component easy to read.
+// Displays a single campus event with role-appropriate actions:
+// - Guests & Students see the Save event button (guests are prompted to sign in).
+// - Organizers who own the event see Edit and Delete buttons.
 function EventCard({
-  id,
-  title,
-  category,
-  date,
-  time,
-  venue,
-  description,
+  event,
+  user,
   isBookmarked,
   onToggleBookmark,
+  onEditEvent,
+  onDeleteEvent,
 }) {
+  const { id, title, category, date, time, venue, description, organizerId, organizerName } =
+    event
+
+  const isOrganizer = user?.role === 'organizer'
+  const isOwner = isOrganizer && user.id === organizerId
+
   return (
     <article className="event-card" data-category={category}>
-      <span className="event-category">{category}</span>
+      <div className="event-card-top">
+        <span className="event-category">{category}</span>
+        {organizerName && <span className="event-organizer">by {organizerName}</span>}
+      </div>
       <h2 className="event-title">{title}</h2>
       <p className="event-description">{description}</p>
       <div className="event-footer">
@@ -25,20 +30,43 @@ function EventCard({
           </span>
           <span>{venue}</span>
         </div>
-        {/* (1) User Input: clicking toggles this event's saved state via callback prop */}
-        <button
-          type="button"
-          className={`bookmark-btn${isBookmarked ? ' saved' : ''}`}
-          onClick={() => onToggleBookmark(id)}
-          aria-pressed={isBookmarked}
-          aria-label={
-            isBookmarked
-              ? `Remove bookmark for ${title}`
-              : `Save event: ${title}`
-          }
-        >
-          {isBookmarked ? '♥ Saved' : '♡ Save event'}
-        </button>
+
+        <div className="event-actions">
+          {!isOrganizer && (
+            <button
+              type="button"
+              className={`bookmark-btn${isBookmarked ? ' saved' : ''}`}
+              onClick={() => onToggleBookmark(id)}
+              aria-pressed={isBookmarked}
+              aria-label={
+                isBookmarked
+                  ? `Remove bookmark for ${title}`
+                  : `Save event: ${title}`
+              }
+            >
+              {isBookmarked ? '♥ Saved' : '♡ Save event'}
+            </button>
+          )}
+
+          {isOwner && (
+            <>
+              <button
+                type="button"
+                className="card-action-btn"
+                onClick={() => onEditEvent(event)}
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                className="card-action-btn danger"
+                onClick={() => onDeleteEvent(event)}
+              >
+                Delete
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </article>
   )
